@@ -1,21 +1,33 @@
 id: spiceworks
+
 info:
-  name: spiceworks
-  author: cn-kali-team
-  tags: detect,tech,spiceworks
+  name: SpiceWorks User Name Information - Detect
+  author: dwisiswant0
+  description: SpiceWorks user name information check was conducted.
   severity: info
+  classification:
+    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
+    cvss-score: 0.0
+    cwe-id: CWE-200
+  tags: osint,osint-tech,spiceworks
   metadata:
-    product: spiceworks
-    vendor: 00_unknown
-    verified: false
+    max-request: 1
+
+self-contained: true
 http:
-- method: GET
-  path:
-  - '{{BaseURL}}/'
-  matchers:
-  - type: word
-    words:
-    - <h1><img alt="spiceworks" src="/images/logos/large.png
-    - <link href="/stylesheets/general.css?
-    - <meta name="author" content="spiceworks, inc." />
-    case-insensitive: true
+  - method: GET
+    path:
+      - "https://community.spiceworks.com/people/{{user}}"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Portfolio of IT Projects - Spiceworks"
+
+# Enhanced by cs 03/17/2023
