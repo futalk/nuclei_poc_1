@@ -7,7 +7,7 @@ info:
   description: Checks for Blind SSR via popular browser headers.
   tags: ssrf
 
-requests:
+http:
   - payloads:
       header: helpers/payloads/proxy-headers.txt
 
