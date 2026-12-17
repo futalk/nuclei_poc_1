@@ -1,35 +1,30 @@
+http:
+- extractors:
+  - json:
+    - .data.versionCli
+    type: json
+  matchers:
+  - condition: and
+    type: word
+    words:
+    - '{"data":{'
+    - endpointForm
+  - status:
+    - 200
+    type: status
+  matchers-condition: and
+  method: GET
+  path:
+  - '{{BaseURL}}/rest/settings'
 id: n8n
-
 info:
-  name: n8n-io n8n - Detect
-  severity: info
   author: darses
   description: N8N
   metadata:
-    verified: false
     max-requests: 1
-    vendor: n8n-io
     product: n8n
-  tags: n8n,tech,detect,workflow
-
-http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/rest/settings"
-
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '{"data":{'
-          - endpointForm
-        condition: and
-
-      - type: status
-        status:
-          - 200
-
-    extractors:
-      - type: json
-        json:
-          - .data.versionCli
+    vendor: n8n-io
+    verified: true
+  name: n8n-io n8n - Detect
+  severity: info
+  tags: n8n
